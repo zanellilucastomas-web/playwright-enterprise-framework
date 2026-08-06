@@ -1,8 +1,8 @@
 {
     "compilerOptions": {
       "target": "ES2022",
-      "module": "Node24",
-      "moduleResolution": "Node24",
+      "module": "node20",
+      "moduleResolution": "nodenext",
       "types": ["node", "@playwright/test"],
       "strict": true,
       "esModuleInterop": true,

@@ -1,29 +1,24 @@
 {
-  "name": "playwright-enterprise-framework",
+  "name": "taller-playwright-atenea",
   "version": "1.0.0",
-  "description": "Enterprise Test Automation Framework built with Playwright and TypeScript.",
+  "description": "",
   "main": "index.js",
   "scripts": {},
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/zanellilucastomas-web/playwright-enterprise-framework.git"
+    "url": "git+https://github.com/NoeJuncos/taller-playwright-atenea.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "bugs": {
-    "url": "https://github.com/zanellilucastomas-web/playwright-enterprise-framework/issues"
+    "url": "https://github.com/NoeJuncos/taller-playwright-atenea/issues"
   },
-  "homepage": "https://github.com/zanellilucastomas-web/playwright-enterprise-framework#readme",
+  "homepage": "https://github.com/NoeJuncos/taller-playwright-atenea#readme",
   "devDependencies": {
     "@playwright/test": "^1.61.1",
     "@types/node": "^26.1.1",
-    "eslint": "^10.7.0",
-    "prettier": "^3.9.6"
-  },
-  "dependencies": {
-    "@faker-js/faker": "^10.5.0",
-    "dotenv": "^17.4.2"
+    "typescript": "^7.0.2"
   }
 }

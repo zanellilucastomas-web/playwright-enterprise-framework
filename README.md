@@ -1,88 +1,108 @@
-# playwright-enterprise-framework
-# Enterprise Playwright & TypeScript Automation Framework
+# Taller Playwright Atenea
 
-A production-ready test automation framework built with **Playwright** and **TypeScript**, designed to showcase scalable, maintainable, and robust testing practices for modern web applications and APIs.
+Suite de pruebas end-to-end desarrollada con **Playwright + TypeScript**, con un pipeline de **CI/CD** en **GitHub Actions** que ejecuta automáticamente los tests en cada **push** y **pull request** sobre `main`, en **Chromium**, **Firefox** y **WebKit**, y publica el reporte HTML en **GitHub Pages**.
 
----
-
-## 🚀 Features
-
-* **Page Object Model (POM):** Clean separation of test logic and page interactions for high maintainability.
-* **Cross-Browser & Multi-Device:** Pre-configured for Chromium, Firefox, WebKit, and mobile viewports.
-* **API & UI Testing:** Integrated end-to-end (E2E) UI validation alongside API assertions.
-* **CI/CD Integration:** Automated test execution via **GitHub Actions** on every push and pull request.
-* **Rich Reporting:** Built-in HTML reports with step-by-step traces, screenshots, and video recordings on failure.
-* **Parallel Execution:** Fast execution using Playwright’s native worker-based parallelism.
+Este repositorio contiene la suite de automatización. Una mini fintech desarrollada con Node.js, Express, MongoDB, React y Vite, que simula el registro de usuarios, autenticación y transferencias entre cuentas, desarrollada originalmente por **Atenea Conocimientos**.
 
 ---
 
-## 🛠️ Tech Stack
+## 📊 Último reporte
 
-* **Core:** Playwright, TypeScript, Node.js
-* **CI/CD:** GitHub Actions
-* **Reporting:** Playwright HTML Reporter
+Cada ejecución del pipeline publica automáticamente un reporte HTML.
+
+Podés acceder al más reciente desde la pestaña **Actions** de este repositorio, ingresando al último workflow ejecutado
+
+El último número de build puede consultarse en la pestaña Actions de este repositorio.
 
 ---
 
-## 📁 Project Structure
+## 🧰 Stack
+
+- Playwright + TypeScript
+- Page Object Model (POM)
+- Node.js
+- React + Vite
+- MongoDB
+- GitHub Actions (CI/CD)
+
+---
+
+## 📁 Estructura del proyecto
 
 ```text
 .
 ├── .github/
-│   └── workflows/          # GitHub Actions CI pipeline configuration
-├── pages/                  # Page Object Model classes
+│   └── workflows/
+│       └── tests.yml
+├── data/
+│   └── testData.json
+├── pages/
 ├── tests/
-│   ├── api/                # API test suites
-│   ├── e2e/                # End-to-end UI scenarios
-│   └── fixtures/           # Custom Playwright fixtures
-├── playwright.config.ts    # Global Playwright configuration
+├── utils/
+├── .gitignore
 ├── package.json
+├── playwright.config.ts
 └── README.md
+```
 
-⚙️ Getting Started
-Prerequisites
-Node.js (v18 or higher)
+---
 
-npm or yarn
+## 🚀 Ejecutar los tests localmente
 
-Installation
-Clone the repository:
+### Prerrequisitos
 
-Bash
-git clone [https://github.com/zanellilucastomas-web/playwright-enterprise-framework.git](https://github.com/zanellilucastomas-web/playwright-enterprise-framework.git)
-cd playwright-enterprise-framework
-Install dependencies:
+- Node.js 18 o superior
 
-Bash
+
+
+Una vez que el backend y el frontend estén en ejecución:
+
+```bash
+git clone https://github.com/zanellilucastomas-web/playwright-enterprise-framework.git
+cd taller-playwright-atenea
 npm install
-Install Playwright browsers:
-
-Bash
 npx playwright install --with-deps
-🧪 Running Tests
-Run all tests (Headless):
-
-Bash
 npx playwright test
-Run UI tests in headed mode:
+```
 
-Bash
-npx playwright test --headed
-Run tests in interactive UI Mode:
+Para visualizar el reporte HTML generado localmente:
 
-Bash
-npx playwright test --ui
-Generate and view the HTML Report:
-
-Bash
+```bash
 npx playwright show-report
-🔄 CI/CD Pipeline
-This project includes a GitHub Actions workflow (.github/workflows/playwright.yml) that automatically:
+```
 
-Triggers on pushes and pull requests to main.
+---
 
-Installs required dependencies and browser binaries.
+## 🔄 Pipeline de CI/CD
 
-Runs the test suite in parallel.
+En cada **push** o **pull request** sobre `main`, GitHub Actions:
 
-Uploads test execution reports as artifacts upon run completion.
+1. Levanta un contenedor limpio de MongoDB.
+2. Clona el repositorio 
+3. Instala las dependencias y levanta el backend y el frontend de la aplicación.
+4. Ejecuta la suite de Playwright.
+5. Publica automáticamente el reporte HTML en GitHub Pages.
+
+El proyecto **setup** (`registro.setup.ts`) se ejecuta antes del resto de la suite y crea automáticamente dos usuarios con cuentas bancarias utilizando correos electrónicos generados dinámicamente. Esto evita conflictos con datos existentes y permite que las ejecuciones sean reproducibles tanto en un entorno local como en CI.
+
+Los tests de `transacciones.spec.ts` se ejecutan únicamente en **Chromium**, ya que reutilizan una única sesión autenticada compartida. Ejecutarlos simultáneamente en varios navegadores produciría condiciones de carrera sobre la misma cuenta.
+
+---
+
+## ✅ Cobertura
+
+- Registro de usuarios (UI y API)
+- Inicio de sesión
+- Transferencias entre cuentas
+- Validación de respuestas y códigos de estado de API
+- Datos de prueba dinámicos
+- Reutilización de autenticación mediante `storageState`
+
+---
+
+## ✍️ Autora
+
+**Noelia Juncos**
+
+- LinkedIn: [Lucas Zanelli](https://www.linkedin.com/in/lucas-zanelli-663148181/)
+- GitHub: [zanellilucastomas-web](https://github.com/zanellilucastomas-web)

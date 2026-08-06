@@ -1,4 +1,4 @@
-# Taller Playwright Atenea
+# Enterprise Framework 
 
 Suite de pruebas end-to-end desarrollada con **Playwright + TypeScript**, con un pipeline de **CI/CD** en **GitHub Actions** que ejecuta automáticamente los tests en cada **push** y **pull request** sobre `main`, en **Chromium**, **Firefox** y **WebKit**, y publica el reporte HTML en **GitHub Pages**.
 

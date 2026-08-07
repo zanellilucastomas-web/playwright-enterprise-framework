@@ -100,9 +100,9 @@ Los tests de `transacciones.spec.ts` se ejecutan únicamente en **Chromium**, ya
 
 ---
 
-## ✍️ Autora
+## ✍️ Autor
 
-**Noelia Juncos**
+**Lucas Zanelli*
 
 - LinkedIn: [Lucas Zanelli](https://www.linkedin.com/in/lucas-zanelli-663148181/)
-- GitHub: [zanellilucastomas-web](https://github.com/zanellilucastomas-web)
+- GitHub: [zanellilucastomas-web](https://github.com/zanellilucastomas-web/playwright-enterprise-framework)

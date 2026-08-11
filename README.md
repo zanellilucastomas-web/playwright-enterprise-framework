@@ -2,7 +2,7 @@
 
 Suite de pruebas end-to-end desarrollada con **Playwright + TypeScript**, con un pipeline de **CI/CD** en **GitHub Actions** que ejecuta automáticamente los tests en cada **push** y **pull request** sobre `main`, en **Chromium**, **Firefox** y **WebKit**, y publica el reporte HTML en **GitHub Pages**.
 
-Este repositorio contiene la suite de automatización. Una mini fintech desarrollada con Node.js, Express, MongoDB, React y Vite, que simula el registro de usuarios, autenticación y transferencias entre cuentas, desarrollada originalmente por **Atenea Conocimientos**.
+Este repositorio contiene la suite de automatización. Una mini fintech desarrollada con Node.js, Express, MongoDB, React y Vite, que simula el registro de usuarios, autenticación y transferencias entre cuentas.
 
 ---
 
